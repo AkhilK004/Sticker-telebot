@@ -1,0 +1,1 @@
+# One link per line, e.g. https://t.me/addstickers/<pack_name>
