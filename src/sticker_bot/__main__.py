@@ -1,11 +1,16 @@
 import logging
 import sys
+from pathlib import Path
 
 from dotenv import load_dotenv
 from telegram import Update
 
-from .config import ConfigError, Settings
-from .container import build_application
+# Some hosts run this file by its path, where relative imports cannot work.
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from sticker_bot.config import ConfigError, Settings
+from sticker_bot.container import build_application
 
 
 def main() -> None:
