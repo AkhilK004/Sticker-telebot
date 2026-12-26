@@ -101,3 +101,14 @@ class SqlitePackRepository:
             "DELETE FROM tags WHERE pack = ? AND tag = ?", (name.value, tag)
         ) as cursor:
             return cursor.rowcount == 1
+
+    async def latest(self, offset: int, limit: int) -> list[StickerPack]:
+        async with self._db.execute(
+            "SELECT name, title FROM packs ORDER BY added_at DESC, name "
+            "LIMIT ? OFFSET ?",
+            (limit, offset),
+        ) as cursor:
+            rows = await cursor.fetchall()
+        return [
+            StickerPack(PackName(name), title, frozenset()) for name, title in rows
+        ]

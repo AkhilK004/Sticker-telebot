@@ -34,6 +34,7 @@ def register(
     commands = {
         "start": search.start,
         "help": search.start,
+        "all": search.browse,
         "remove": moderation.remove,
         "block": moderation.block,
         "unblock": moderation.unblock,
@@ -44,4 +45,5 @@ def register(
         app.add_handler(CommandHandler(command, callback, filters=_NEW_PRIVATE))
     app.add_handler(MessageHandler(_NEW_PRIVATE & filters.Sticker.ALL, submit.sticker))
     app.add_handler(MessageHandler(_NEW_PRIVATE & filters.TEXT & ~filters.COMMAND, text))
+    app.add_handler(CallbackQueryHandler(search.next_browse, pattern=r"^all:\d+$"))
     app.add_handler(CallbackQueryHandler(search.next_page, pattern=r"^page:\d+$"))

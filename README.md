@@ -20,6 +20,7 @@ Requirements and design: [docs/PRD.md](docs/PRD.md).
 ## Use
 
 - Send words or emojis to search. Small typos and words like `laugh` work.
+- `/all` lists every pack.
 - Send a sticker or a `t.me/addstickers` link to add a pack.
 - `/tag <pack name or link> <words>` labels a pack. `/untag` (owner only) removes labels.
 - Owner only: `/remove`, `/block`, `/unblock`, each followed by a pack name or link.

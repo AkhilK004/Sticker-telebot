@@ -102,3 +102,11 @@ async def test_synonyms(stores):
     await packs.add(pack("Faces", "Faces", "🐶"))
     assert await names(packs, "kitten") == ["CuteCats"]
     assert await names(packs, "puppy") == ["Faces"]  # not "Puppets" by synonym
+
+
+async def test_latest_lists_everything_newest_first(stores):
+    packs, _ = stores
+    for name in ("First", "Second", "Third"):
+        await packs.add(pack(name))
+    assert [p.name.value for p in await packs.latest(0, 2)] == ["Third", "Second"]
+    assert [p.name.value for p in await packs.latest(2, 2)] == ["First"]

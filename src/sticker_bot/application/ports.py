@@ -31,6 +31,9 @@ class TagStore(Protocol):
 
 
 class PackSearcher(Protocol):
+    async def latest(self, offset: int, limit: int) -> list[StickerPack]:
+        """Every stored pack, newest first."""
+
     async def search(
         self, terms: tuple[str, ...], offset: int, limit: int
     ) -> list[StickerPack]:

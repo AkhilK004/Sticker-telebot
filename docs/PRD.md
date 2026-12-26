@@ -31,6 +31,7 @@ Telegram offers bots no way to search all sticker packs. This bot keeps its own 
 | F3c | Synonyms find each other | `kitten` finds `CuteCats` |
 | F3d | Anyone can `/tag <pack> <words>` an indexed pack: 2 to 30 letters or digits per tag, 10 tags per pack, 30 requests per user per hour (owner exempt) | Tagged words find the pack |
 | F3e | Only the owner can `/untag`; removing a pack deletes its tags | Others change nothing |
+| F3f | `/all` lists every pack, newest first, 5 per page | The next button works after a restart |
 | F4 | Say clearly when nothing matches | The reply explains how to add packs |
 | F5 | Add the pack of any sticker sent to the bot | The pack is searchable immediately |
 | F6 | Add packs from `t.me/addstickers/<name>` links, at most 10 per message | Each link gets added, known, blocked or not found |

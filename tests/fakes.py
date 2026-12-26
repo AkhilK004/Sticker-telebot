@@ -40,6 +40,10 @@ class MemoryStore:
         self.tags.pop(name, None)
         return self.packs.pop(name, None) is not None
 
+    async def latest(self, offset, limit):
+        newest = sorted(self.packs.values(), key=lambda entry: -entry[2])
+        return [entry[0] for entry in newest][offset : offset + limit]
+
     async def search(self, terms, offset, limit):
         newest = sorted(self.packs.values(), key=lambda entry: -entry[2])
         found = [

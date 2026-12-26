@@ -1,4 +1,4 @@
-from ..domain.models import Page, normalize
+from ..domain.models import Page, StickerPack, normalize
 from .ports import PackSearcher
 
 PAGE_SIZE = 5
@@ -19,6 +19,15 @@ class SearchService:
         found = await self._searcher.search(
             terms, page * self._page_size, self._page_size + 1
         )
+        return self._page(found, page)
+
+    async def browse(self, page: int = 0) -> Page:
+        found = await self._searcher.latest(
+            page * self._page_size, self._page_size + 1
+        )
+        return self._page(found, page)
+
+    def _page(self, found: list[StickerPack], page: int) -> Page:
         return Page(
             tuple(found[: self._page_size]), page, len(found) > self._page_size
         )

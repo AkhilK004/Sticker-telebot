@@ -47,3 +47,31 @@ class SearchHandlers:
             reply_markup=keyboard,
             link_preview_options=_NO_PREVIEW,
         )
+
+    async def browse(self, update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+        text, keyboard = views.results_page(
+            await self._search.browse(), "all", views.EMPTY_INDEX
+        )
+        await update.effective_message.reply_text(
+            text,
+            parse_mode=ParseMode.HTML,
+            reply_markup=keyboard,
+            link_preview_options=_NO_PREVIEW,
+        )
+
+    async def next_browse(
+        self, update: Update, context: ContextTypes.DEFAULT_TYPE
+    ) -> None:
+        # The page number is in the button, so this still works after a restart.
+        button = update.callback_query
+        await button.answer()
+        number = int(button.data.split(":")[1])
+        text, keyboard = views.results_page(
+            await self._search.browse(number), "all", views.EMPTY_INDEX
+        )
+        await button.edit_message_text(
+            text,
+            parse_mode=ParseMode.HTML,
+            reply_markup=keyboard,
+            link_preview_options=_NO_PREVIEW,
+        )
